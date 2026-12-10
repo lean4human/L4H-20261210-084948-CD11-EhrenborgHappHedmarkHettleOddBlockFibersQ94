@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084948-CD11-EhrenborgHappHedmarkHettleOddBlockFibersQ94",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m,r\\ge 0$ be integers and put $n=2r$. Let $A_{m,r}$ be the set of partitions of $[m+2r]$ into $2r$ blocks of odd size. Let $B_{m,r}$ be the set of partitions of $[m+r]$ into $r$ blocks such that, when the blocks are ordered by increasing least element, the least element of block $i$ is congruent to $i$ modulo $2$ for each $1\\le i\\le r$. For every $m,r$, does there exist a map $f\\colon A_{m,r}\\to B_{m,r}$ such that $|f^{-1}(\\{b\\})|=2^m$ for every $b\\in B_{m,r}$?",
+          "title": "Uniform fibers for odd-block partitions (Ehrenborg–Happ–Hedmark–Hettle, Question 9.4)",
+          "value": "A map with fibers of cardinality $2^m$ would explain the factor $2^m$ in the paper’s proposed relation between the two families of partitions."
+        },
+        "zh": {
+          "statement": "设 $m,r\\ge 0$ 为整数，令 $n=2r$。记 $A_{m,r}$ 为把 $[m+2r]$ 划分成 $2r$ 个奇数大小的块所得到的全体集合划分。记 $B_{m,r}$ 为 $[m+r]$ 的所有满足以下性质的 $r$ 块划分。按块的最小元素递增排列后，对于每个 $1\\le i\\le r$，第 $i$ 块的最小元素与 $i$ 模 $2$ 同余。是否对每一对 $m,r$ 都存在映射 $f\\colon A_{m,r}\\to B_{m,r}$，使得每个 $b\\in B_{m,r}$ 都满足 $|f^{-1}(\\{b\\})|=2^m$？",
+          "title": "奇数大小块划分的等势纤维（Ehrenborg–Happ–Hedmark–Hettle 第 9.4 题）",
+          "value": "若每条纤维的基数都是 $2^m$，该映射便能为论文所述两类划分之间的因子 $2^m$ 提供组合解释。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Richard Ehrenborg",
+          "Alex Happ",
+          "Dustin Hedmark",
+          "Cyrus Hettle"
+        ],
+        "locator": "§9, Question 9.4, printed and PDF p. 21. Standard form is defined in §4, p. 8. Propositions 4.2 and 4.3 are on pp. 10–11.",
+        "path": "README.md",
+        "prior_credit": "Ehrenborg, Happ, Hedmark and Hettle ask for a combinatorial proof in Question 9.4. The cited TrureTuring dossier gives a counterexample to the printed universal assertion at (m,n) = (1,2). Its bijection gives the requested map for even m and proves an amended version for all m by imposing an even tail after the last block minimum.",
+        "revision": "36caf86f45f0def89aaee23e185fe3319c999aac",
+        "sha256": "ca9d11388c9fe3b7be3603ae8eca411a6696b29f6575374aaba6f2a4de7e6f2d"
+      },
+      "state": "preparing",
+      "target_digest": "7953240fde5ada9db5b527da4ce9b1be859e7d8e9448c29dcfe6212fd9260d0b"
+    }
+  }
 }
