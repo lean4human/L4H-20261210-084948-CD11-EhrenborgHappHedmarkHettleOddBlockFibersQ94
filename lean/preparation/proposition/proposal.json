@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,r\\ge 0$ be integers and put $n=2r$.",
+      "id": "parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m r : ℕ,\n    ∃ f : OddBlockQ94.Source m r → OddBlockQ94.Target m r,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $q\\ge 0$, use $[q]=\\{1,\\ldots,q\\}$ with $[0]=\\varnothing$. A partition consists of pairwise disjoint nonempty blocks covering the set. The empty set has one partition into zero blocks.",
+      "id": "partition-convention",
+      "lean_fragment": "def OddBlockQ94.OrderedMinima {n k : ℕ} (label : Fin n → Fin k)\n    (first : Fin k → Fin n) : Prop :=\n  StrictMono first ∧\n    ∀ i : Fin k, label (first i) = i ∧\n      ∀ j : Fin n, label j = i → first i ≤ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_{m,r}$ be the set of partitions of $[m+2r]$ into $2r$ blocks of odd size.",
+      "id": "odd-source",
+      "lean_fragment": "def OddBlockQ94.Source (m r : ℕ) :=\n  { label : Fin (m + 2 * r) → Fin (2 * r) //\n    (∃ first : Fin (2 * r) → Fin (m + 2 * r), OddBlockQ94.OrderedMinima label first) ∧\n      ∀ i : Fin (2 * r), Odd (Nat.card { j : Fin (m + 2 * r) // label j = i }) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_{m,r}$ be the set of partitions of $[m+r]$ into $r$ blocks such that, when the blocks are ordered by increasing least element, the least element of block $i$ is congruent to $i$ modulo $2$ for each $1\\le i\\le r$.",
+      "id": "parity-codomain",
+      "lean_fragment": "def OddBlockQ94.Target (m r : ℕ) :=\n  { label : Fin (m + r) → Fin r //\n    ∃ first : Fin r → Fin (m + r), OddBlockQ94.OrderedMinima label first ∧\n      ∀ i : Fin r, (first i).val % 2 = i.val % 2 }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $m,r$, does there exist a map $f\\colon A_{m,r}\\to B_{m,r}$ such that $|f^{-1}(\\{b\\})|=2^m$ for every $b\\in B_{m,r}$?",
+      "id": "uniform-fiber-map",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m r : ℕ,\n    ∃ f : OddBlockQ94.Source m r → OddBlockQ94.Target m r,\n      ∀ p : OddBlockQ94.Target m r,\n        Nat.card { q : OddBlockQ94.Source m r // f q = p } = 2 ^ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-179b9c4d81750cd6313cac11ffe6492935e78b38",
+  "reading": {
+    "en": {
+      "contribution": "The target records the explicit map question for every nonnegative excess and every even source block count. Each fiber must have size two raised to the difference between the source ground-set size and its block count.",
+      "credit": "Richard Ehrenborg, Alex Happ, Dustin Hedmark, and Cyrus Hettle pose the question in the August 2017 preprint. The cited Trureturing dossier records the counterexample with two source blocks and one extra element.",
+      "motivation": "The paper asks for a combinatorial explanation of a proposed count relating partitions into odd-sized blocks to partitions whose ordered block minima have prescribed parity.",
+      "statement": "Let $m,r\\ge 0$ be integers and put $n=2r$. Let $A_{m,r}$ be the set of partitions of $[m+2r]$ into $2r$ blocks of odd size. Let $B_{m,r}$ be the set of partitions of $[m+r]$ into $r$ blocks such that, when the blocks are ordered by increasing least element, the least element of block $i$ is congruent to $i$ modulo $2$ for each $1\\le i\\le r$. For every $m,r$, does there exist a map $f\\colon A_{m,r}\\to B_{m,r}$ such that $|f^{-1}(\\{b\\})|=2^m$ for every $b\\in B_{m,r}$?",
+      "title": "Uniform fibers for odd-block partitions (Ehrenborg–Happ–Hedmark–Hettle, Question 9.4)"
+    },
+    "zh": {
+      "contribution": "冻结命题对任意非负的底集大小与块数之差以及任意偶数源块数，询问是否存在一个映射，使每条纤维的大小均为二的幂，指数等于源底集大小减去块数。",
+      "credit": "Richard Ehrenborg、Alex Happ、Dustin Hedmark 与 Cyrus Hettle 在二〇一七年八月的预印本中提出这一问题。所引 Trureturing 档案记载了用两个源块和一个额外元素构成的反例。",
+      "motivation": "论文希望用组合映射解释两类集合划分之间所述的计数关系。一类划分的块大小均为奇数，另一类划分按最小元素排序后，每块的最小元素须与该块的序号同奇偶。",
+      "statement": "设 $m,r\\ge 0$ 为整数，令 $n=2r$。记 $A_{m,r}$ 为把 $[m+2r]$ 划分成 $2r$ 个奇数大小的块所得到的全体集合划分。记 $B_{m,r}$ 为 $[m+r]$ 的所有满足以下性质的 $r$ 块划分。按块的最小元素递增排列后，对于每个 $1\\le i\\le r$，第 $i$ 块的最小元素与 $i$ 模 $2$ 同余。是否对每一对 $m,r$ 都存在映射 $f\\colon A_{m,r}\\to B_{m,r}$，使得每个 $b\\in B_{m,r}$ 都满足 $|f^{-1}(\\{b\\})|=2^m$？",
+      "title": "奇数大小块划分的等势纤维（Ehrenborg–Happ–Hedmark–Hettle 第 9.4 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084948-CD11-EhrenborgHappHedmarkHettleOddBlockFibersQ94",
+  "review_scope": {
+    "boundary_cases": "When the half-count is zero, a zero ground-set size gives the empty partition in each family, and a positive ground-set size gives two empty families. The dossier's counterexample uses positive half-count.",
+    "correspondence": {
+      "conclusion": "For each parameter pair there is a function between the stated source and codomain for which every singleton inverse image has cardinality two raised to the excess.",
+      "correspondence": "The finite indices in Lean are zero-based. Advancing both positions and block labels by one preserves increasing minima and the simultaneous parity comparison.",
+      "definitions": "The standard form of page eight orders nonempty blocks by their smallest elements. The frozen labeling predicates recover these blocks as fibers indexed by that order.",
+      "hypotheses": "The excess and half the even block count are natural numbers. All source blocks have odd size and all codomain block minima have the parity of their block indices.",
+      "reviewer": "site-review-ezaRUZTuZLomyAFuRZP8TmfS8HdtJLuEMA83J1Fhd3k",
+      "scope": "The target fixes the explicit map subquestion in the printed wording. The tail restriction in the generating function and the later repaired construction are additional conditions outside this target.",
+      "source_statement": "Question nine dot four, printed page twenty-one of the August 2017 preprint, explicitly asks for a map giving the stated constant fiber size in the even source block-count case."
+    },
+    "dependencies": "The frozen Target imports Mathlib and uses ordinary finite types, ordered minima, parity, cardinality and exponentiation. The printed definitions are located in Section Four.",
+    "domains": "The ground-set sizes are the excess plus the even source block count and the excess plus half that count. Each partition is a subtype of a finite labeling function.",
+    "nonvacuity": "Zero excess has a singleton partition in each family for each block count. Positive half-count with odd excess can have a nonempty codomain, as exhibited by the fixed dossier.",
+    "preparer": "site-publication-179b9c4d81750cd6313cac11ffe6492935e78b38",
+    "reviewer": "site-review-ezaRUZTuZLomyAFuRZP8TmfS8HdtJLuEMA83J1Fhd3k",
+    "source_sha256": "f93feb86a580c4efa539696295cadc48bdfcc388d84460030f46da050d27820b",
+    "target_digest": "7953240fde5ada9db5b527da4ce9b1be859e7d8e9448c29dcfe6212fd9260d0b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard Ehrenborg",
+      "Alex Happ",
+      "Dustin Hedmark",
+      "Cyrus Hettle"
+    ],
+    "locator": "§9, Question 9.4, printed and PDF p. 21. Standard form is defined in §4, p. 8. Propositions 4.2 and 4.3 are on pp. 10–11.",
+    "path": "README.md",
+    "prior_credit": "Ehrenborg, Happ, Hedmark, and Hettle pose the uniform-fiber map question in Question 9.4. The cited Trureturing dossier disproves the universal statement using two source blocks and one extra element. Its deletion and insertion bijection gives the requested fibers for even excess. Over the full parameter range it treats the codomain with an even number of positions after the last block minimum, using the empty-partition convention at zero blocks.",
+    "revision": "179b9c4d81750cd6313cac11ffe6492935e78b38",
+    "sha256": "f93feb86a580c4efa539696295cadc48bdfcc388d84460030f46da050d27820b"
+  },
+  "source_digest": "f93feb86a580c4efa539696295cadc48bdfcc388d84460030f46da050d27820b",
+  "sources": {
+    "README.md": {
+      "sha256": "f93feb86a580c4efa539696295cadc48bdfcc388d84460030f46da050d27820b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The nonempty fibers of the labeling are ordered by their least positions. -/\ndef OddBlockQ94.OrderedMinima {n k : ℕ} (label : Fin n → Fin k)\n    (first : Fin k → Fin n) : Prop :=\n  StrictMono first ∧\n    ∀ i : Fin k, label (first i) = i ∧\n      ∀ j : Fin n, label j = i → first i ≤ j\n\n/-- Partitions with 2r blocks of odd cardinality. -/\ndef OddBlockQ94.Source (m r : ℕ) :=\n  { label : Fin (m + 2 * r) → Fin (2 * r) //\n    (∃ first : Fin (2 * r) → Fin (m + 2 * r), OddBlockQ94.OrderedMinima label first) ∧\n      ∀ i : Fin (2 * r), Odd (Nat.card { j : Fin (m + 2 * r) // label j = i }) }\n\n/-- The least position in each block has the parity of its block number. -/\ndef OddBlockQ94.Target (m r : ℕ) :=\n  { label : Fin (m + r) → Fin r //\n    ∃ first : Fin r → Fin (m + r), OddBlockQ94.OrderedMinima label first ∧\n      ∀ i : Fin r, (first i).val % 2 = i.val % 2 }\n\ndef wishpool_target_prop : Prop :=\n  ∀ m r : ℕ,\n    ∃ f : OddBlockQ94.Source m r → OddBlockQ94.Target m r,\n      ∀ p : OddBlockQ94.Target m r,\n        Nat.card { q : OddBlockQ94.Source m r // f q = p } = 2 ^ m\n",
+    "state": "preparing",
+    "target_digest": "7953240fde5ada9db5b527da4ce9b1be859e7d8e9448c29dcfe6212fd9260d0b"
+  },
+  "target_id": "proposition"
+}

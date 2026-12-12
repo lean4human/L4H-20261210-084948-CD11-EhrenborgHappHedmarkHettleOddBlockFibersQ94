@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero excess and zero blocks each family contains the empty partition. With zero blocks and positive excess the two families are empty.",
+      "clause": "parameters",
+      "conclusion": "For each pair of parameter values there must be a function for those values. The map need not be chosen uniformly across distinct parameter pairs.",
+      "definitions": "The paper's source block count is twice the half-count. Substituting this value gives the sizes and block counts of both families in the Lean signatures.",
+      "dependencies": "The parameter conversion uses natural-number arithmetic and the paper's even case, with the explicit convention for zero blocks in the frozen manuscript.",
+      "hypotheses": "The source excess is nonnegative. Evenness of the source block count is encoded by doubling the half-count, and the excess has unrestricted parity.",
+      "nonvacuity": "Positive half-count and even excess include realizable partition instances. Odd excess with positive half-count also supplies substantive instances to test.",
+      "quantifiers": "The question ranges over an excess and an even source block count. Lean universally binds the excess and half the source block count before choosing a map.",
+      "scope_and_credit": "The four authors ask the map question on page twenty-one. The paper's claim about the count motivates this quantification, and the dossier supplies the later counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite type at zero has no positions. Its unique labeling into zero labels represents the one empty partition, and a nonempty ground set admits no such labeling.",
+      "clause": "partition-convention",
+      "conclusion": "A partition in standard order gives one labeling of the positions, and the nonempty fibers of each such labeling recover that partition.",
+      "definitions": "The labeling's fibers cover the ground set and are disjoint. The chosen position in every fiber is its least element and makes the block nonempty.",
+      "dependencies": "This correspondence uses finite ordered sets, ordinary functions and their fibers, and proof-irrelevant subtype conditions in the Mathlib-based target.",
+      "hypotheses": "The least positions are strictly increasing across block labels, which is the standard order described in the last paragraph of page eight.",
+      "nonvacuity": "For a positive ground-set size, the singleton partition is realized when the block count equals the size, using the increasing identity labeling.",
+      "quantifiers": "For each block index there is a position carrying that label, and that position is no larger than any other position with the same label.",
+      "scope_and_credit": "This clause uses the standard-form definition on page eight by the four original authors and the frozen manuscript's convention for the empty partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-block cases follow the empty-partition convention. The source may be empty at positive block count, as happens in the dossier's odd-excess example.",
+      "clause": "odd-source",
+      "conclusion": "The resulting source subtype represents precisely partitions into the prescribed even number of blocks of odd cardinality, as in Question nine dot four.",
+      "definitions": "Each source block is the fiber of a label on the finite ground set whose size is the excess plus twice the half-count. Its cardinality is a natural number.",
+      "dependencies": "The source uses the ordered-minima predicate and natural cardinality of a subtype of the finite ground set, agreeing with ordinary finite block size.",
+      "hypotheses": "Each label has an ordered least position and the cardinality of its fiber is odd. Every label represents exactly one block of the original partition.",
+      "nonvacuity": "At zero excess the ground-set size equals the block count, and the singleton partition belongs to the source, including the empty case.",
+      "quantifiers": "For each parameter pair the source consists of every labeling whose blocks meet the stated criteria. Oddness applies to every source block.",
+      "scope_and_credit": "This is the odd-block family named in Question nine dot four and counted by Proposition four dot three. The even-tail repair affects the codomain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero blocks the parity condition is vacuous and the empty partition convention applies. With one block every positive ground-set size has its one-block partition.",
+      "clause": "parity-codomain",
+      "conclusion": "The target subtype consists of all partitions in standard order that satisfy the printed parity condition at every block minimum.",
+      "definitions": "The ground set has size given by the excess plus the half-count. Adding one to both finite indices converts the Lean position and block label to the paper's indexing.",
+      "dependencies": "The comparison uses natural-number remainders of finite index values and the ordered-minima predicate. It requires no auxiliary restricted-growth word count.",
+      "hypotheses": "Ordered least positions are required. The least position and the block index have the same residue modulo two, which is preserved by their shared index shift.",
+      "nonvacuity": "At positive block count the first blocks can be singletons followed by a last block containing the remaining positions. The parity tests admit this labeling.",
+      "quantifiers": "For each parameter pair, each of the half-count many blocks is tested. The least-element positions witness a property of the labeling itself.",
+      "scope_and_credit": "The printed question specifies block-minimum parity. The generating function on page eleven additionally requires the final segment to be even in the half-count case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If both types are empty there is a function and the fiber condition is vacuous. At zero excess the required fiber size is one.",
+      "clause": "uniform-fiber-map",
+      "conclusion": "The natural cardinality of every fiber must equal two raised to the excess. The assertion fixes the affirmative direction of the explicit question.",
+      "definitions": "The subtype of source partitions satisfying the function-value equality is the inverse image of the singleton consisting of the chosen codomain partition.",
+      "dependencies": "The conclusion uses finite function types, subtypes, equality, natural cardinality, and exponentiation. The statement imports Mathlib.",
+      "hypotheses": "The function has the displayed source and codomain. Each codomain element is tested and its fiber is a finite subtype of the source.",
+      "nonvacuity": "The dossier's one-extra-element case has an empty source and a codomain with one partition, so the universal proposition can be disproved by the required fiber size.",
+      "quantifiers": "The universal parameter binders precede the existential choice of function. The universal quantifier over codomain partitions is inside the scope of that single choice.",
+      "scope_and_credit": "The last sentence of Question nine dot four explicitly asks for this map. The dossier gives the later written disproof and discusses a corrected variant separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf66d473fa23a9b08ff8f76c220e74974e009c1e41188b2d627e2a632e7dd7af",
+  "repository": "lean4human/L4H-20261210-084948-CD11-EhrenborgHappHedmarkHettleOddBlockFibersQ94",
+  "reviewer_operation": "site-review-ezaRUZTuZLomyAFuRZP8TmfS8HdtJLuEMA83J1Fhd3k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover the explicit map request in Question nine dot four, from the universally quantified parameter pair and the two partition families to the cardinality equation for every fiber of one map. Page eight fixes standard form and pages ten and eleven distinguish the generating function's stronger condition on the final segment from the printed codomain. The empty-partition convention fills the zero-block boundary. The cited counterexample answers the full printed map question in the negative while the affirmative target remains the statement to be tested.",
+  "source_digest": "f93feb86a580c4efa539696295cadc48bdfcc388d84460030f46da050d27820b",
+  "target_id": "proposition"
+}
