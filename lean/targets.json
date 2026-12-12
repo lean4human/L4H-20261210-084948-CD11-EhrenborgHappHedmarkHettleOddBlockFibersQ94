@@ -24,6 +24,30 @@
           "value": "如果存在这样的映射，使每条纤维的大小均为二的幂，且指数等于源划分的底集大小减去块数，它就能为论文所述两类划分计数关系中的这一因子提供组合解释。"
         }
       },
+      "review": {
+        "boundary_cases": "When the half-count is zero, a zero ground-set size gives the empty partition in each family, and a positive ground-set size gives two empty families. The dossier's counterexample uses positive half-count.",
+        "correspondence": {
+          "conclusion": "For each parameter pair there is a function between the stated source and codomain for which every singleton inverse image has cardinality two raised to the excess.",
+          "correspondence": "The finite indices in Lean are zero-based. Advancing both positions and block labels by one preserves increasing minima and the simultaneous parity comparison.",
+          "definitions": "The standard form of page eight orders nonempty blocks by their smallest elements. The frozen labeling predicates recover these blocks as fibers indexed by that order.",
+          "hypotheses": "The excess and half the even block count are natural numbers. All source blocks have odd size and all codomain block minima have the parity of their block indices.",
+          "reviewer": "site-review-ezaRUZTuZLomyAFuRZP8TmfS8HdtJLuEMA83J1Fhd3k",
+          "scope": "The target fixes the explicit map subquestion in the printed wording. The tail restriction in the generating function and the later repaired construction are additional conditions outside this target.",
+          "source_statement": "Question nine dot four, printed page twenty-one of the August 2017 preprint, explicitly asks for a map giving the stated constant fiber size in the even source block-count case."
+        },
+        "dependencies": "The frozen Target imports Mathlib and uses ordinary finite types, ordered minima, parity, cardinality and exponentiation. The printed definitions are located in Section Four.",
+        "domains": "The ground-set sizes are the excess plus the even source block count and the excess plus half that count. Each partition is a subtype of a finite labeling function.",
+        "evidence": {
+          "audit_sha256": "d252732debcee20600f88a8b098ff000e26adf94565967562f2e27b51f28a056",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf66d473fa23a9b08ff8f76c220e74974e009c1e41188b2d627e2a632e7dd7af"
+        },
+        "nonvacuity": "Zero excess has a singleton partition in each family for each block count. Positive half-count with odd excess can have a nonempty codomain, as exhibited by the fixed dossier.",
+        "preparer": "site-publication-179b9c4d81750cd6313cac11ffe6492935e78b38",
+        "reviewer": "site-review-ezaRUZTuZLomyAFuRZP8TmfS8HdtJLuEMA83J1Fhd3k",
+        "source_sha256": "f93feb86a580c4efa539696295cadc48bdfcc388d84460030f46da050d27820b",
+        "target_digest": "7953240fde5ada9db5b527da4ce9b1be859e7d8e9448c29dcfe6212fd9260d0b"
+      },
       "source": {
         "authors": [
           "Richard Ehrenborg",
@@ -37,7 +61,7 @@
         "revision": "179b9c4d81750cd6313cac11ffe6492935e78b38",
         "sha256": "f93feb86a580c4efa539696295cadc48bdfcc388d84460030f46da050d27820b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7953240fde5ada9db5b527da4ce9b1be859e7d8e9448c29dcfe6212fd9260d0b"
     }
   }
